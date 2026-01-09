@@ -1,0 +1,266 @@
+l>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Baby ❤️</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  background:
+    linear-gradient(rgba(120,0,0,0.55), rgba(120,0,0,0.55)),
+    url("bg.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(8px);
+  padding:25px;
+  border-radius:24px;
+  width:90%;
+  max-width:360px;
+  box-shadow:0 25px 60px rgba(0,0,0,.55);
+  animation:fadeIn .7s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+.hidden{display:none;}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  background:white;
+  color:#b00020;
+  margin:8px;
+  transition:transform .2s;
+}
+button:hover{transform:scale(1.1);}
+#start button{animation:pulse 1.4s infinite;}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+button.icon{
+  font-size:46px;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:white;
+  color:#b00020;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  opacity:.9;
+  z-index:9999;
+  pointer-events:none;
+  text-shadow:0 0 8px #ff2a68,0 0 14px #ff69b4;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+
+/* Balloons */
+.balloon{
+  position:fixed;
+  bottom:-60px;
+  font-size:32px;
+  z-index:9998;
+  pointer-events:none;
+  animation:floatBalloon linear infinite;
+}
+@keyframes floatBalloon{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+
+/* Heart Pop */
+.pop-heart{
+  position:fixed;
+  font-size:24px;
+  z-index:9999;
+  pointer-events:none;
+  animation:popHeart 1s forwards;
+}
+@keyframes popHeart{
+  0%{transform:scale(1) translateY(0);opacity:1;}
+  100%{transform:scale(2) translateY(-80px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* Floating hearts */
+for(let i=0;i<40;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*4+4)+"s";
+  document.body.appendChild(h);
+}
+
+/* Balloons function */
+function createBalloons(){
+  const colors = ["🎈","🎈","🎈","🎉"];
+  for(let i=0;i<20;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.innerHTML=colors[Math.floor(Math.random()*colors.length)];
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(Math.random()*5+5)+"s";
+    b.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),15000);
+  }
+}
+
+/* Heart pop on click */
+function heartPop(x,y){
+  let h=document.createElement("div");
+  h.className="pop-heart";
+  h.innerHTML="❤️";
+  h.style.left=(x-12)+"px"; 
+  h.style.top=(y-12)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1000);
+}
+
+/* Add heart pop to all buttons */
+document.querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",e=>{
+    let rect=btn.getBoundingClientRect();
+    heartPop(rect.left+rect.width/2, rect.top);
+  });
+});
+
+/* Navigation */
+function hideAll(){
+  document.querySelectorAll(".container")
+    .forEach(c=>c.classList.add("hidden"));
+}
+function showOptions(){
+  hideAll();
+  icons.classList.remove("hidden");
+  createBalloons(); // balloons after click
+}
+function showLove(){
+  hideAll();
+  love.classList.remove("hidden");
+}
+function showLetter(){
+  hideAll();
+  letter.classList.remove("hidden");
+}
+function showNo(){
+  hideAll();
+  no.classList.remove("hidden");
+}
+function backToStart(){
+  hideAll();
+  start.classList.remove("hidden");
+}
+function back(){
+  hideAll();
+  icons.classList.remove("hidden");
+}
+
+/* SONG */
+function playSong(){
+  window.open(
+    "https://youtu.be/4ApoksEGdVU?si=xCTZg9a3V1JDxt5G",
+    "_blank"
+  );
+}
+</script>
+
+<!-- START -->
+<div class="container" id="start">
+  <h1>Happy Birthday My Baby 🎂❤️</h1>
+  <p>Do you want to see your birthday surprise?</p>
+  <button onclick="showOptions()">Yes 🥰</button>
+  <button onclick="showNo()">No thank you 😅</button>
+</div>
+
+<!-- NO -->
+<div class="container hidden" id="no">
+  <h2>I promise you will love it 😘</h2>
+  <button onclick="backToStart()">Back</button>
+</div>
+
+<!-- ICONS -->
+<div class="container hidden" id="icons">
+  <h2>Choose one ✨</h2>
+  <button class="icon" onclick="showLove()">🌹</button>
+  <button class="icon" onclick="playSong()">🎶</button>
+  <button class="icon" onclick="showLetter()">📜</button>
+  <br>
+  <button onclick="backToStart()">Back</button>
+</div>
+
+<!-- WHY I LOVE YOU -->
+<div class="container hidden" id="love">
+  <h2>Why I Love You ❤️</h2>
+  <p>
+    From the very first moment we met, you captured my heart.<br><br>
+    You bring warmth, joy, and light into my life every single day.<br><br>
+    Your smile is my favorite sight, your laughter my favorite sound.<br><br>
+    You inspire me to be the best version of myself, and your love makes everything better.<br><br>
+    Thank you for being my safe place, my confidant, and my greatest blessing.<br><br>
+    Loving you is effortless, natural, and the most beautiful thing I have ever experienced.
+  </p>
+  <button onclick="back()">Back</button>
+</div>
+
+<!-- LETTER -->
+<div class="container hidden" id="letter">
+  <h2>My Birthday Baby 💌</h2>
+  <p>
+    Happy Birthday, my love ❤️🎂<br><br>
+    From the very first moment, I knew you were special.<br>
+    Every day with you has been a beautiful journey filled with love, laughter, and unforgettable memories.<br><br>
+    Thank you for always being there, for your patience, your support, and the way you make life brighter.<br><br>
+    As you step into this new chapter of your life, I wish you endless joy, love, and success.<br>
+    May every moment be as amazing as you are.<br><br>
+    I love you more than words can ever express, today and always.
+  </p>
+  <button onclick="back()">Back</button>
+</div>
+
+</body>
+</html>
